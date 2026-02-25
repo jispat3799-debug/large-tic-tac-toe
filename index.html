@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6x6 Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>6x6 Tic Tac Toe</h1>
+            <p class="subtitle">Get 6 in a row to win!</p>
+            <div class="key-status">Keys: <span id="keyCount">0</span></div>
+        </header>
+
+        <!-- Custom Shape Drawing Modal -->
+        <div id="shapeModal" class="modal">
+            <div class="modal-content">
+                <h2>Draw Your Custom Shape</h2>
+                <p class="modal-description">Draw your custom shape or icon below. It will reset at the start of each game.</p>
+                
+                <div class="canvas-container">
+                    <canvas id="shapeCanvas" width="300" height="300"></canvas>
+                </div>
+                
+                <div class="drawing-tools">
+                    <button id="penTool" class="tool-btn active" aria-label="Pen tool">✏️ Pen</button>
+                    <button id="eraserTool" class="tool-btn" aria-label="Eraser tool">🧹 Eraser</button>
+                    <button id="clearCanvas" class="tool-btn" aria-label="Clear canvas">🗑️ Clear</button>
+                </div>
+                
+                <div class="difficulty-section">
+                    <label for="difficultySelect" class="difficulty-label">AI difficulty</label>
+                    <select id="difficultySelect" class="difficulty-select" aria-label="Choose AI difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button id="skipShape" class="btn btn-secondary">Skip (Use Default)</button>
+                    <button id="saveShape" class="btn btn-primary">Save & Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Status -->
+        <div class="game-status">
+            <div id="statusMessage" class="status-message">Your turn!</div>
+            <div id="aiThinking" class="ai-thinking hidden">AI is thinking...</div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-container">
+            <div id="gameBoard" class="board" role="grid" aria-label="6x6 Tic Tac Toe board"></div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="controls">
+            <button id="resetBtn" class="btn btn-reset">New Game</button>
+            <button id="playFlappyBtn" class="btn btn-secondary" disabled>Play Flappy Bird (1 key)</button>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="gameOverTitle">Game Over</h2>
+                <p id="gameOverMessage"></p>
+                <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Flappy Bird Minigame Modal -->
+        <div id="flappyModal" class="modal hidden">
+            <div class="modal-content flappy-modal-content">
+                <h2>Flappy Bird Minigame</h2>
+                <p class="modal-description">Spend 1 key to play. Fly between the pipes and try to get the highest score.</p>
+                <div class="canvas-container">
+                    <canvas id="flappyCanvas" width="300" height="400"></canvas>
+                </div>
+                <p id="flappyStatus" class="flappy-status">Press Start, then press space or click to flap.</p>
+                <div class="modal-buttons">
+                    <button id="flappyStartBtn" class="btn btn-primary">Start</button>
+                    <button id="flappyCloseBtn" class="btn btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
